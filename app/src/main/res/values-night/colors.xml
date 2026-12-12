@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand / Accent: Signature amber -->
+    <color name="brand_amber">#FFB200</color>
+    <color name="brand_amber_dim">#1FFFB200</color>
+    <color name="brand_amber_ripple">#33FFB200</color>
+
+    <!-- Pure OLED Zero-Pixel Dark Theme Palette -->
+    <color name="bg_main">#000000</color>
+    <color name="bg_surface">#000000</color>
+    <color name="card_bg">#121214</color>
+    <color name="card_border">#242426</color>
+    <color name="search_fill">#121214</color>
+    <color name="divider">#242426</color>
+
+    <!-- Typography: Crisp off-white primary & 8E8E93 secondary -->
+    <color name="text_primary">#F5F5F7</color>
+    <color name="text_secondary">#D0D3DA</color>
+    <color name="text_hint">#ACB1BA</color>
+
+    <color name="fab_icon">#111214</color>
+
+    <!-- Circular Amber Checklist badge -->
+    <color name="badge_checklist_bg">#242426</color>
+    <color name="badge_checklist_text">#A8ABB7</color>
+    <color name="badge_checklist_done_bg">#26FFB200</color>
+    <color name="badge_checklist_done_text">#FFB200</color>
+</resources>
+
+<!-- Modified for SOLCards, 2026-12-12. -->

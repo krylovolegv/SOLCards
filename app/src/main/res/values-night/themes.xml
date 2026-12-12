@@ -1,0 +1,43 @@
+<resources>
+    <!-- Dark Application Theme: Pure OLED Zero-Pixel Dark + M3 Expressive -->
+    <style name="Base.Theme.LightNotes" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_amber</item>
+        <item name="colorOnPrimary">@color/fab_icon</item>
+        
+        <!-- Disable M3 surface tonal elevation overlays to prevent muddy greys -->
+        <item name="elevationOverlayEnabled">false</item>
+        
+        <!-- Zero-Pixel OLED Canvas tokens -->
+        <item name="colorSurface">@color/bg_main</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/bg_main</item>
+        <item name="colorSurfaceContainerLow">@color/bg_main</item>
+        <item name="colorSurfaceContainer">@color/card_bg</item>
+        <item name="colorSurfaceContainerHigh">#1C1C1E</item>
+        <item name="colorSurfaceContainerHighest">@color/card_border</item>
+        <item name="colorOutlineVariant">@color/card_border</item>
+        <item name="colorControlNormal">@color/text_primary</item>
+
+        <item name="android:colorBackground">@color/bg_main</item>
+        <item name="android:windowBackground">@color/bg_main</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorLink">@color/brand_amber</item>
+        
+        <!-- Outlined M3 CardView Style -->
+        <item name="materialCardViewStyle">@style/Widget.LightNotes.CardView</item>
+
+        <!-- M3 BottomSheetDialog Style -->
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.LightNotes.BottomSheetDialog</item>
+
+        <!-- M3 PopupMenu Style -->
+        <item name="popupMenuStyle">@style/Widget.LightNotes.PopupMenu</item>
+    </style>
+
+    <style name="Theme.LightNotes" parent="Base.Theme.LightNotes" />
+</resources>

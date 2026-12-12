@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">SOLCards</string>
+    <string name="search_hint">Поиск в заметках</string>
+    <string name="title_hint">Заголовок</string>
+    <string name="content_hint">Текст заметки · Markdown</string>
+    <string name="empty_notes">Заметок пока нет</string>
+    <string name="empty_notes_desc">Нажмите +, чтобы создать заметку</string>
+    <string name="settings_title">Настройки</string>
+    <string name="preview_label">Просмотр</string>
+    <string name="edit_label">Правка</string>
+</resources>
+
+<!-- Modified for SOLCards, 2026-12-12. -->

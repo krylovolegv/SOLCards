@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand / Accent: ColorOS signature amber -->
+    <color name="brand_amber">#FFB200</color>
+    <color name="brand_amber_dim">#1FFFB200</color>
+    <color name="brand_amber_ripple">#33FFB200</color>
+
+    <!-- Material 3 + ColorOS Warm Light Theme Palette -->
+    <color name="bg_main">#FFFFFF</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_border">#DADCE0</color>
+    <color name="search_fill">#EDF1F7</color>
+    <color name="divider">#ECEEF2</color>
+
+    <color name="text_primary">#1A1B1E</color>
+    <color name="text_secondary">#474B51</color>
+    <color name="text_hint">#666C75</color>
+
+    <color name="fab_icon">#1A1B1E</color>
+
+    <!-- Circular Amber Checklist badge -->
+    <color name="badge_checklist_bg">#EEF0F4</color>
+    <color name="badge_checklist_text">#4A4E59</color>
+    <color name="badge_checklist_done_bg">#FFF3D6</color>
+    <color name="badge_checklist_done_text">#C47D00</color>
+</resources>
+
+<!-- Modified for SOLCards, 2026-12-12. -->

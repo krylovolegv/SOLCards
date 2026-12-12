@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.LightNotes" parent="Base.Theme.LightNotes">
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
