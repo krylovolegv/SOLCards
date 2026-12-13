@@ -209,7 +209,14 @@ class NotesAdapter(
         private val palette = intArrayOf(R.color.card_bg, R.color.peach, R.color.vanilla,
             R.color.mint, R.color.sky, R.color.lilac, R.color.rose)
         fun bind(item: NoteMetadata) {
-            val index = colors.getInt(item.noteId.toString(), 0)
+            val journal = com.lightnotes.app.core.model.JournalKind.fromId(item.globalId)
+            val defaultColor = when (journal) {
+                com.lightnotes.app.core.model.JournalKind.SPORT -> 3
+                com.lightnotes.app.core.model.JournalKind.MEDS -> 5
+                com.lightnotes.app.core.model.JournalKind.CUSTOM -> 4
+                else -> 0
+            }
+            val index = colors.getInt(item.noteId.toString(), defaultColor)
             binding.cardNote.setCardBackgroundColor(ContextCompat.getColor(context,
                 palette.getOrElse(index) { R.color.card_bg }))
             binding.tvNoteTitle.text = if (item.title.isNotBlank()) item.title else "Без названия"
@@ -225,7 +232,7 @@ class NotesAdapter(
             binding.tvNoteDate.text = dateFormat.format(reusableDate)
             binding.ivPinnedBadge.visibility = if (item.isPinned) View.VISIBLE else View.GONE
 
-            val totalChecklist = item.checklistTotal
+            val totalChecklist = if (journal == null) item.checklistTotal else 0
             if (totalChecklist > 0) {
                 val checked = item.checklistChecked
                 binding.layoutChecklistChip.visibility = View.VISIBLE

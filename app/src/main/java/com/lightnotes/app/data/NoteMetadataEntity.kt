@@ -5,6 +5,8 @@ import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
 import com.lightnotes.app.core.markdown.MarkdownTextUtils
 import com.lightnotes.app.core.model.NoteMetadata
+import com.lightnotes.app.core.model.JournalFormat
+import com.lightnotes.app.core.model.JournalKind
 
 @Entity(
     tableName = "note_metadata",
@@ -58,7 +60,9 @@ data class NoteMetadataEntity(
                 noteId = resolvedNoteId,
                 globalId = note.globalId,
                 title = note.title,
-                preview = computePreview(note.content),
+                preview = JournalKind.fromId(note.globalId)?.let { kind ->
+                    runCatching { JournalFormat.preview(JournalFormat.decode(note.content, kind)) }.getOrNull()
+                } ?: computePreview(note.content),
                 updatedAt = note.updatedAt,
                 isPinned = note.isPinned,
                 isFavorite = note.isFavorite,

@@ -1,6 +1,7 @@
 package com.lightnotes.app.ui
 
 import android.content.Intent
+import com.lightnotes.app.core.model.JournalKind
 import android.os.Bundle
 import android.text.Editable
 import android.text.InputType
@@ -153,7 +154,8 @@ class MainActivity : AppCompatActivity() {
             pendingShortcutGlobalId = null
             isLaunchingInternalScreen = true
             startActivity(
-                Intent(this, NoteEditorActivity::class.java).apply {
+                Intent(this, if (JournalKind.fromId(globalId) != null) JournalActivity::class.java
+                    else NoteEditorActivity::class.java).apply {
                     if (noteId > 0L) putExtra(NoteEditorActivity.EXTRA_NOTE_ID, noteId)
                     if (!globalId.isNullOrBlank()) putExtra(NoteEditorActivity.EXTRA_GLOBAL_ID, globalId)
                 }
@@ -449,13 +451,22 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.fabAddNote.setOnClickListener {
-            isLaunchingInternalScreen = true
-            val intent = Intent(this, NoteEditorActivity::class.java)
-            val currentFilter = viewModel.filter.value
-            if (currentFilter.type == NotesFilterType.FOLDER && currentFilter.folderGlobalId != null) {
-                intent.putExtra(NoteEditorActivity.EXTRA_FOLDER_ID, currentFilter.folderGlobalId)
+            creationPanel { option, title ->
+                val kind = option.kind
+                val target = if (kind == null) {
+                    Intent(this, NoteEditorActivity::class.java).putExtra("creation", option.name)
+                } else {
+                    Intent(this, JournalActivity::class.java)
+                        .putExtra(NoteEditorActivity.EXTRA_GLOBAL_ID, kind.newId())
+                        .putExtra("newTitle", title)
+                }
+                val filter = viewModel.filter.value
+                if (filter.type == NotesFilterType.FOLDER) {
+                    target.putExtra(NoteEditorActivity.EXTRA_FOLDER_ID, filter.folderGlobalId)
+                }
+                isLaunchingInternalScreen = true
+                startActivity(target)
             }
-            startActivity(intent)
         }
 
         binding.etSearch.addTextChangedListener(object : TextWatcher {
@@ -538,8 +549,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun openNoteEditor(item: NoteMetadata) {
         isLaunchingInternalScreen = true
-        val intent = Intent(this, NoteEditorActivity::class.java).apply {
+        val journal = !item.isDeleted && JournalKind.fromId(item.globalId) != null
+        val intent = Intent(this, if (journal) JournalActivity::class.java else NoteEditorActivity::class.java).apply {
             putExtra(NoteEditorActivity.EXTRA_NOTE_ID, item.noteId)
+            putExtra(NoteEditorActivity.EXTRA_GLOBAL_ID, item.globalId)
         }
         startActivity(intent)
     }

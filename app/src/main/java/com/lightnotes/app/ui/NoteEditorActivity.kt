@@ -562,6 +562,17 @@ class NoteEditorActivity : AppCompatActivity() {
             }
             editHistoryManager.initHistory(binding.etNoteContent.text?.toString().orEmpty())
             hasPopulatedInitialUi = true
+            if (!hasRestoredInstanceState && note.localId == 0L && note.content.isEmpty()) {
+                binding.root.post {
+                    when (intent.getStringExtra("creation")) {
+                        Creation.TASKS.name -> {
+                            binding.etNoteContent.requestFocus()
+                            binding.btnFormatChecklist.performClick()
+                        }
+                        Creation.TABLE.name -> binding.btnQuantityTable.performClick()
+                    }
+                }
+            }
         }
 
         isPinned = note.isPinned
